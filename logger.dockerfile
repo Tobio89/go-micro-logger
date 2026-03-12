@@ -18,6 +18,6 @@ FROM alpine:latest
 RUN mkdir /app
 
 # COPY --from=builder /app/brokerApp /app
-COPY authApp /app
+COPY loggerApp /app
 
-CMD [ "/app/authApp"]
+CMD [ "/app/loggerApp"]
