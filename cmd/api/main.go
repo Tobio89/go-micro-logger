@@ -15,9 +15,9 @@ import (
 )
 
 const (
-	webPort = "80"
-	rpcPort = "5001"
-	// grpcPort = "50001"
+	webPort  = "80"
+	rpcPort  = "5001"
+	grpcPort = "50001"
 	mongoURL = "mongodb://mongo:27017"
 )
 
@@ -52,6 +52,8 @@ func main() {
 	// register the RPC server
 	err = rpc.Register(new(RPCServer))
 	go app.rpcListen()
+
+	go app.GRPCListen()
 
 	// go app.serve()
 	srv := &http.Server{
